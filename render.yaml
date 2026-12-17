@@ -1,0 +1,63 @@
+services:
+  - type: web
+    name: datalens-api
+    runtime: python
+    region: singapore
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: POSTGRES_SERVER
+        fromDatabase:
+          name: datalens-db
+          property: host
+      - key: POSTGRES_PORT
+        fromDatabase:
+          name: datalens-db
+          property: port
+      - key: POSTGRES_USER
+        fromDatabase:
+          name: datalens-db
+          property: user
+      - key: POSTGRES_PASSWORD
+        fromDatabase:
+          name: datalens-db
+          property: password
+      - key: POSTGRES_DB
+        fromDatabase:
+          name: datalens-db
+          property: database
+      - key: JWT_SECRET_KEY
+        generateValue: true
+
+  - type: web
+    name: datalens-web
+    runtime: node
+    region: singapore
+    plan: free
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start -- --hostname 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: BACKEND_URL
+        fromService:
+          name: datalens-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+
+databases:
+  - name: datalens-db
+    region: singapore
+    plan: 0.1c-256mb
+    diskSizeGB: 1
+    postgresMajorVersion: "18"
+    databaseName: datalens
+    user: datalens
+    ipAllowList: []

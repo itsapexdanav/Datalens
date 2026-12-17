@@ -431,6 +431,34 @@ git push origin feature/NewFeature
 
 ---
 
+# Deploy on Render
+
+The root `render.yaml` defines the Next.js frontend, FastAPI backend, and a
+separate PostgreSQL database in Singapore. The frontend proxies `/api/v1`
+requests to the backend using the `BACKEND_URL` environment variable. Locally,
+this defaults to `http://127.0.0.1:8000`.
+
+Render generates the JWT secret and supplies database credentials through
+Blueprint references. Do not commit `.env` files or database credentials.
+
+The web services use free plans and can sleep when idle. The database uses the
+smallest paid plan with 1 GB storage (approximately $6.30/month at setup time),
+because this workspace already has its one free PostgreSQL instance. Review
+the current Render plan and pricing before applying the Blueprint.
+
+Backend start command (from `backend`):
+
+```bash
+uvicorn main:app --host 0.0.0.0 --port "$PORT"
+```
+
+Frontend build and start commands (from `frontend`):
+
+```bash
+npm ci && npm run build
+npm run start -- --hostname 0.0.0.0 --port "$PORT"
+```
+
 # 📜 License
 
 This project is licensed under the **MIT License**.

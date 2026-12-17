@@ -84,7 +84,7 @@ async def login(
         "token_type": "bearer"
     }
 
-@router.get("/me")
+@router.get("/me", response_model=UserResponseSchema)
 async def get_me(
     current_user=Depends(get_current_user)
 ):

@@ -49,7 +49,7 @@ export default function DashboardPage() {
       </h1>
 
       <p className="mb-2">
-        Name: {user.full_name}
+        Name: {user.fullName}
       </p>
 
       <p className="mb-6">
