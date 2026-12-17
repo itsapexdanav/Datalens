@@ -439,7 +439,7 @@ This project is licensed under the **MIT License**.
 
 # 👨‍💻 Author
 
-**Sadiq Ali**
+**Nirmal Singh**
 
 B.Tech Student | Full Stack Developer | AI & Machine Learning Enthusiast
 
